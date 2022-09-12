@@ -28,6 +28,8 @@ import sys
 try:
   import Image
   import PngImagePlugin
+import utils.transport
+import utils.session
 except ImportError:
   print("This script requires the Python Imaging Library to be installed.")
   sys.exit(1)
