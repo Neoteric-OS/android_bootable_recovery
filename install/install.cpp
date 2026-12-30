@@ -453,7 +453,7 @@ static InstallResult TryUpdateBinary(Package* package, bool* wipe_cache,
     if (std::string err; !clear_bootloader_message(&err)) {
       LOG(ERROR) << "Failed to clear BCB message: " << err;
     }
-    Reboot("recovery");
+    Reboot("userrequested,recovery,ui");
   };
 
   static bool ab_package_installed = false;
