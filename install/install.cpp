@@ -46,7 +46,6 @@
 #include <android-base/strings.h>
 #include <android-base/unique_fd.h>
 
-#include "bootloader_message/bootloader_message.h"
 #include "install/snapshot_utils.h"
 #include "install/spl_check.h"
 #include "install/wipe_data.h"
@@ -449,17 +448,10 @@ static InstallResult TryUpdateBinary(Package* package, bool* wipe_cache,
     spl_downgrade_approved = true;
   }
 
-  const auto reboot_to_recovery = [] {
-    if (std::string err; !clear_bootloader_message(&err)) {
-      LOG(ERROR) << "Failed to clear BCB message: " << err;
-    }
-    Reboot("userrequested,recovery,ui");
-  };
-
   static bool ab_package_installed = false;
   if (ab_package_installed) {
     if (ask_to_ab_reboot(device)) {
-      reboot_to_recovery();
+      Reboot("userrequested,recovery,ui");
     }
     return INSTALL_ERROR;
   }
@@ -654,7 +646,7 @@ static InstallResult TryUpdateBinary(Package* package, bool* wipe_cache,
     ab_package_installed = true;
     PerformPowerwashIfRequired(zip, device);
     if (ask_to_ab_reboot(device)) {
-      reboot_to_recovery();
+      Reboot("userrequested,recovery,ui");
     }
   }
 
